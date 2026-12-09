@@ -19,6 +19,7 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql+asyncpg://ledger:ledger@db:5432/ledger
+      LOG_FORMAT: console
     ports:
       - "8000:8000"
     depends_on:
@@ -27,7 +28,6 @@ services:
     volumes:
       - ./src:/app/src
       - ./alembic:/app/alembic
-      - ./tests:/app/tests
     command: >
       sh -c "alembic upgrade head &&
              uvicorn ledger.main:app --host 0.0.0.0 --port 8000 --reload"

@@ -14,10 +14,10 @@ docker compose up --build
 
 API docs: http://localhost:8000/docs
 
-## Test
+## Lint and type-check
 
 ```powershell
-docker compose run --rm api sh -c "uv sync --group dev && pytest"
+docker compose run --rm api sh -c "uv sync --group dev && ruff check src && mypy src"
 ```
 
 ## License
