@@ -6,8 +6,6 @@ MAX_PAGE_SIZE = 100
 
 
 class PageParameters(BaseModel):
-    """Query parameters for paged endpoints. Invalid values are rejected with a 422."""
-
     page_number: Annotated[int, Field(ge=1)] = 1
     page_size: Annotated[int, Field(ge=1, le=MAX_PAGE_SIZE)] = 10
 

@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from ledger.api.errors import register_error_handlers
-from ledger.api.v1 import accounts_router
+from ledger.api.v1 import accounts_router, audit_logs_router
 from ledger.config import get_settings
 from ledger.db.session import dispose_engine
 from ledger.observability.configure_logging import configure_logging
@@ -25,6 +25,7 @@ def create_app() -> FastAPI:
     app.add_middleware(RequestContextMiddleware)
     register_error_handlers(app)
     app.include_router(accounts_router.router, prefix="/api/v1")
+    app.include_router(audit_logs_router.router, prefix="/api/v1")
     return app
 
 

@@ -14,9 +14,6 @@ logger = structlog.get_logger(__name__)
 
 
 class RequestContextMiddleware:
-    """Assigns a request ID, binds it to every log line of the request, echoes it in the
-    response, and writes one access-log line. The query string is deliberately never logged."""
-
     def __init__(self, app: ASGIApp) -> None:
         self._app = app
 

@@ -3,6 +3,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 
 from ledger.domain.errors import AccountNotFoundError, LedgerError
+from ledger.observability.request_context import get_request_id
 
 logger = structlog.get_logger(__name__)
 
@@ -24,7 +25,7 @@ async def _ledger_error_handler(_: Request, exc: Exception) -> JSONResponse:
             "title": type(exc).__name__,
             "status": code,
             "detail": str(exc),
-            "request_id": structlog.contextvars.get_contextvars().get("request_id"),
+            "request_id": get_request_id(),
         },
     )
 

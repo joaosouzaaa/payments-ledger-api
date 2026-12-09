@@ -3,7 +3,8 @@
 A payments ledger built with FastAPI, async SQLAlchemy 2.0 and PostgreSQL.
 Uses synthetic data only.
 
-> Work in progress. Status: savings accounts (create, get, close, paged list).
+> Work in progress. Status: savings accounts (create, get, close, paged list),
+> structured logging with request IDs, and an append-only audit log.
 > Next: transactions, entries, idempotency, reversals.
 
 ## Run
