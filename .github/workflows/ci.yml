@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker compose build api
+
+      - name: Lint and type-check
+        run: >
+          docker compose run --rm --no-deps api sh -c
+          "uv sync --group dev && ruff format --check src && ruff check src && mypy src"
+
+      - name: Check migrations
+        run: >
+          docker compose run --rm api sh -c
+          "alembic upgrade head && alembic check && alembic downgrade base && alembic upgrade head"

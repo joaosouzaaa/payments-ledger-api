@@ -1,5 +1,7 @@
 # Payments Ledger API
 
+[![CI](https://github.com/joaosouzaaa/payments-ledger-api/actions/workflows/ci.yml/badge.svg)](https://github.com/joaosouzaaa/payments-ledger-api/actions/workflows/ci.yml)
+
 A payments ledger built with FastAPI, async SQLAlchemy 2.0 and PostgreSQL.
 Uses synthetic data only.
 
